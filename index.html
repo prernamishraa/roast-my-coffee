@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roast My Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+
+    <header class="hero">
+      <div class="ribbon">EST. 2026 &bull; FRESHLY ROASTED</div>
+
+      <svg class="cup" viewBox="0 0 120 120" aria-hidden="true">
+        <path class="steam s1" d="M40 30 C30 20, 50 14, 40 4" />
+        <path class="steam s2" d="M60 30 C50 20, 70 14, 60 4" />
+        <path class="steam s3" d="M80 30 C70 20, 90 14, 80 4" />
+        <path d="M22 40 H98 V72 C98 94 82 108 60 108 C38 108 22 94 22 72 Z" fill="#f2b632" stroke="#3b2216" stroke-width="5" />
+        <path d="M98 50 C118 50 118 80 96 80" fill="none" stroke="#3b2216" stroke-width="5" />
+        <circle cx="60" cy="72" r="14" fill="#e8452c" stroke="#3b2216" stroke-width="4" />
+      </svg>
+
+      <h1>Roast<br />My Coffee</h1>
+      <p class="tagline">Tell us your order. We will tell you who you are.</p>
+    </header>
+
+    <section class="panel" id="form-panel">
+      <label class="label" for="order">YOUR ORDER</label>
+      <input id="order" type="text" maxlength="80" placeholder="e.g. iced americano, no sugar" autocomplete="off" />
+
+      <div class="chips" id="chips">
+        <button type="button" class="chip c1">Americano</button>
+        <button type="button" class="chip c2">Latte</button>
+        <button type="button" class="chip c3">Cold Brew</button>
+        <button type="button" class="chip c4">Cappuccino</button>
+        <button type="button" class="chip c5">Flat White</button>
+        <button type="button" class="chip c6">Mocha</button>
+      </div>
+
+      <button id="roast-btn" class="big-btn" type="button">ROAST ME</button>
+      <p class="error" id="error" role="alert"></p>
+    </section>
+
+    <section class="result hidden" id="result" aria-live="polite">
+      <div class="stamp">ROASTED</div>
+      <div class="result-order" id="result-order"></div>
+      <h2 id="result-title"></h2>
+      <p id="result-roast"></p>
+      <div class="result-actions">
+        <button id="again-btn" class="small-btn" type="button">Roast again</button>
+        <button id="share-btn" class="small-btn pink" type="button">Share card</button>
+      </div>
+    </section>
+
+    <footer>Made with questionable taste and good beans.</footer>
+  </main>
+
+    <div class="modal hidden" id="share-modal">
+    <div class="modal-box">
+        <button class="close" id="close-modal" type="button" aria-label="Close">&times;</button>
+      <h3>Spread the burn</h3>
+      <img id="card-preview" alt="Your roast card" />
+      <div class="share-grid">
+        <button id="save-img" class="small-btn" type="button">Save</button>
+        <button id="wa-share" class="small-btn" type="button">WhatsApp</button>
+        <button id="x-share" class="small-btn" type="button">X</button>
+        <button id="ig-share" class="small-btn pink" type="button">Instagram</button>
+      </div>
+      </div>
+      <p class="hint" id="share-hint"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
