@@ -18,15 +18,21 @@ const FAKE_TITLES = [
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-function getRoast(order) {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve({
-        title: pick(FAKE_TITLES),
-        roast: pick(FAKE_ROASTS).split("{order}").join(order),
-      });
-    }, 700);
-  });
+async function getRoast(order) {
+  let res;
+  try {
+    res = await fetch("/api/roast", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ order }),
+    });
+  } catch (e) {
+    throw new Error("Could not reach the roast kitchen. Check your connection.");
+  }
+  let data = {};
+  try { data = await res.json(); } catch (e) { /* ignore */ }
+  if (!res.ok) throw new Error(data.error || "The beans spilled. Try again.");
+  return data;
 }
 
 // ---------- PAGE LOGIC ----------
@@ -79,7 +85,7 @@ async function doRoast() {
         celebrate();
   } catch (err) {
     console.error(err);
-    errorEl.textContent = "The beans spilled. Try again.";
+        errorEl.textContent = err.message || "The beans spilled. Try again.";
   } finally {
     roastBtn.disabled = false;
     roastBtn.textContent = "ROAST ME";
