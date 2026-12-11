@@ -173,7 +173,7 @@ function celebrate() {
 }
 
 // ---------- SHARE CARD (Step 4) ----------
-const SITE_URL = "https://your-site-here.vercel.app"; // change this after Step 5
+const SITE_URL = "https://roast-my-coffee.vercel.app";; // change this after Step 5
 
 let lastResult = null;
 const cardCanvas = document.createElement("canvas");
@@ -201,148 +201,6 @@ function getLines(ctx, text, maxW) {
   if (line) lines.push(line);
   return lines;
 }
-
-async function drawCard({ order, title, roast }) {
-  await document.fonts.load('90px "Shrikhand"');
-  await document.fonts.load('700 38px "Space Mono"');
-
-  const c = cardCanvas.getContext("2d");
-  const W = 1080, H = 1350;
-  const brown = "#3b2216", cream = "#f4e8cf", tomato = "#e8452c";
-  const mustard = "#f2b632", pink = "#ff4f9a", teal = "#14a39a";
-
-  // paper and halftone dots
-  c.fillStyle = cream;
-  c.fillRect(0, 0, W, H);
-  c.fillStyle = "rgba(232,69,44,0.18)";
-  for (let y = 18; y < H; y += 36) {
-    for (let x = 18; x < W; x += 36) {
-      c.beginPath();
-      c.arc(x, y, 3, 0, Math.PI * 2);
-      c.fill();
-    }
-  }
-
-  // double frame
-  c.lineWidth = 14;
-  c.strokeStyle = brown;
-  c.strokeRect(40, 40, W - 80, H - 80);
-  c.lineWidth = 6;
-  c.strokeStyle = pink;
-  c.strokeRect(62, 62, W - 124, H - 124);
-
-  c.textAlign = "center";
-  c.textBaseline = "alphabetic";
-
-  // ribbon
-  c.save();
-  c.translate(W / 2, 150);
-  c.rotate(-0.05);
-  c.fillStyle = brown;
-  c.fillRect(-282, -32, 580, 80);
-  c.fillStyle = teal;
-  c.fillRect(-290, -40, 580, 80);
-  c.strokeStyle = brown;
-  c.lineWidth = 6;
-  c.strokeRect(-290, -40, 580, 80);
-  c.fillStyle = cream;
-  c.font = '700 30px "Space Mono"';
-  c.fillText("EST. 2026 • FRESHLY ROASTED", 0, 11);
-  c.restore();
-
-  // steaming cup
-  c.strokeStyle = pink;
-  c.lineWidth = 8;
-  c.lineCap = "round";
-  [500, 540, 580].forEach((x) => {
-    c.beginPath();
-    c.moveTo(x, 255);
-    c.bezierCurveTo(x - 18, 240, x + 18, 225, x, 205);
-    c.stroke();
-  });
-  c.strokeStyle = brown;
-  c.lineWidth = 8;
-  c.lineJoin = "round";
-  c.beginPath();
-  c.moveTo(470, 270);
-  c.lineTo(610, 270);
-  c.lineTo(610, 330);
-  c.quadraticCurveTo(610, 385, 540, 385);
-  c.quadraticCurveTo(470, 385, 470, 330);
-  c.closePath();
-  c.fillStyle = mustard;
-  c.fill();
-  c.stroke();
-  c.beginPath();
-  c.arc(612, 315, 28, -Math.PI / 2, Math.PI / 2);
-  c.stroke();
-  c.beginPath();
-  c.arc(540, 325, 20, 0, Math.PI * 2);
-  c.fillStyle = tomato;
-  c.fill();
-  c.lineWidth = 6;
-  c.stroke();
-
-  // order tag
-  c.font = '700 30px "Space Mono"';
-  const tag = order.toUpperCase().slice(0, 40);
-  const tagW = c.measureText(tag).width + 60;
-  c.fillStyle = brown;
-  c.fillRect(W / 2 - tagW / 2, 425, tagW, 56);
-  c.fillStyle = cream;
-  c.fillText(tag, W / 2, 464);
-
-  // title with stacked colour shadow
-  c.font = '90px "Shrikhand"';
-  const titleLines = getLines(c, title, 880);
-  const shadows = [[9, 9, brown], [6, 6, pink], [3, 3, mustard], [0, 0, tomato]];
-  titleLines.forEach((line, i) => {
-    shadows.forEach(([dx, dy, col]) => {
-      c.fillStyle = col;
-      c.fillText(line, W / 2 + dx, 590 + i * 100 + dy);
-    });
-  });
-  const titleEnd = 590 + (titleLines.length - 1) * 100;
-
-  // roast box
-  c.font = '700 38px "Space Mono"';
-  const roastLines = getLines(c, roast, 790);
-  const boxX = 110, boxW = W - 220, lineH = 56;
-  const boxY = titleEnd + 70;
-  const boxH = roastLines.length * lineH + 80;
-  c.fillStyle = pink;
-  c.fillRect(boxX + 12, boxY + 12, boxW, boxH);
-  c.fillStyle = mustard;
-  c.fillRect(boxX, boxY, boxW, boxH);
-  c.strokeStyle = brown;
-  c.lineWidth = 8;
-  c.strokeRect(boxX, boxY, boxW, boxH);
-  c.fillStyle = brown;
-  roastLines.forEach((line, i) => {
-    c.fillText(line, W / 2, boxY + 70 + i * lineH);
-  });
-
-  // stamp
-  c.save();
-  c.translate(W - 235, boxY - 5);
-  c.rotate(0.2);
-  c.font = '44px "Shrikhand"';
-  const sw = c.measureText("ROASTED").width + 50;
-  c.fillStyle = cream;
-  c.fillRect(-sw / 2, -50, sw, 84);
-  c.strokeStyle = tomato;
-  c.lineWidth = 8;
-  c.strokeRect(-sw / 2, -50, sw, 84);
-  c.fillStyle = tomato;
-  c.fillText("ROASTED", 0, 18);
-  c.restore();
-
-  // footer
-  c.fillStyle = brown;
-  c.font = '700 28px "Space Mono"';
-  c.fillText("ROAST MY COFFEE  |  " + SITE_URL.replace(/^https?:\/\//, ""), W / 2, H - 100);
-}
-
 async function drawCard({ order, title, roast }) {
   await document.fonts.load('90px "Shrikhand"');
   await document.fonts.load('700 40px "Space Mono"');
@@ -355,13 +213,20 @@ async function drawCard({ order, title, roast }) {
   // measure first, so the content can be centred vertically
   c.font = '90px "Shrikhand"';
   const titleLines = getLines(c, title, 880);
-  c.font = '700 40px "Space Mono"';
-  const roastLines = getLines(c, roast, 780);
-  const lineH = 60;
   const boxX = 110, boxW = W - 220;
   const titleEnd = 590 + (titleLines.length - 1) * 100;
   const boxY = titleEnd + 70;
-  const boxH = roastLines.length * lineH + 90;
+
+  // shrink the roast text until the whole card fits
+  let fontPx = 40, lineH, roastLines, boxH;
+  while (true) {
+    lineH = Math.round(fontPx * 1.5);
+    c.font = '700 ' + fontPx + 'px "Space Mono"';
+    roastLines = getLines(c, roast, 780);
+    boxH = roastLines.length * lineH + 90;
+    if (boxY + boxH + 50 <= 1190 || fontPx <= 26) break;
+    fontPx -= 2;
+  }
   const contentBottom = boxY + boxH + 50;
   const offset = Math.max(0, Math.round((1190 - contentBottom) / 2));
 
@@ -388,7 +253,7 @@ async function drawCard({ order, title, roast }) {
   c.textAlign = "center";
   c.textBaseline = "alphabetic";
 
-  // everything below is shifted down so the card feels balanced
+  // everything below is shifted so the card feels balanced
   c.save();
   c.translate(0, offset);
 
@@ -469,7 +334,7 @@ async function drawCard({ order, title, roast }) {
   c.lineWidth = 8;
   c.strokeRect(boxX, boxY, boxW, boxH);
   c.fillStyle = brown;
-  c.font = '700 40px "Space Mono"';
+  c.font = '700 ' + fontPx + 'px "Space Mono"';
   roastLines.forEach((line, i) => {
     c.fillText(line, W / 2, boxY + 75 + i * lineH);
   });
@@ -489,7 +354,7 @@ async function drawCard({ order, title, roast }) {
   c.fillText("ROASTED", 0, 18);
   c.restore();
 
-  c.restore(); // end of centred content
+  c.restore(); // end of shifted content
 
   // footer
   c.fillStyle = brown;
